@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GadgetPulse — Top Tech Picks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080c10;
+      --bg2: #0d1117;
+      --surface: #111820;
+      --border: #1e2d3d;
+      --neon: #00f5d4;
+      --neon2: #ff3d71;
+      --neon3: #ffe566;
+      --purple: #9b5de5;
+      --text: #e8edf2;
+      --muted: #6b7f93;
+      --card-glow: rgba(0,245,212,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(8,12,16,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+    .logo span { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--neon); }
+
+    .nav-cta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      background: transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--neon); color: var(--bg); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,245,212,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,212,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,245,212,0.12) 0%, transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(155,93,229,0.15) 0%, transparent 65%);
+      top: 30%; left: 20%;
+      pointer-events: none;
+    }
+    .hero-glow3 {
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,61,113,0.1) 0%, transparent 65%);
+      top: 60%; right: 15%;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--neon);
+      border: 1px solid rgba(0,245,212,0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      background: rgba(0,245,212,0.05);
+      animation: fadeUp 0.8s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--neon);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero h1 .line1 { display: block; color: var(--text); }
+    .hero h1 .line2 {
+      display: block;
+      background: linear-gradient(90deg, var(--neon), var(--purple), var(--neon2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      max-width: 560px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .btn-primary {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      background: var(--neon);
+      color: var(--bg);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0,245,212,0.4);
+    }
+
+    .btn-secondary {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--text); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp 1s 1s ease both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--neon), transparent);
+      animation: scrollLine 2s infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      overflow: hidden;
+    }
+    .stat {
+      flex: 1;
+      max-width: 280px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .stat:last-child { border-right: none; }
+    .stat:hover { background: var(--surface); }
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .c1 { color: var(--neon); }
+    .c2 { color: var(--neon2); }
+    .c3 { color: var(--neon3); }
+    .c4 { color: var(--purple); }
+
+    /* ── SECTION HEADER ── */
+    .section { padding: 6rem 4rem; }
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ── FEATURED PICKS ── */
+    .picks { background: var(--bg2); }
+
+    .picks-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,245,212,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,245,212,0.06);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #0d1117, #1a2535);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, var(--surface));
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+      z-index: 2;
+    }
+    .badge-hot { background: rgba(255,61,113,0.2); color: var(--neon2); border: 1px solid rgba(255,61,113,0.3); }
+    .badge-new { background: rgba(0,245,212,0.15); color: var(--neon); border: 1px solid rgba(0,245,212,0.25); }
+    .badge-deal { background: rgba(255,229,102,0.15); color: var(--neon3); border: 1px solid rgba(255,229,102,0.25); }
+
+    .card-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .card-category {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-price {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--neon);
+    }
+    .card-price .old {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-right: 0.3rem;
+      font-weight: 400;
+    }
+    .card-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.1rem;
+      background: transparent;
+      color: var(--neon);
+      border: 1px solid rgba(0,245,212,0.4);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .card-btn:hover { background: var(--neon); color: var(--bg); }
+
+    /* ── CATEGORIES ── */
+    .cats { background: var(--bg); }
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+    .cat-card:hover { transform: translateY(-4px); }
+    .cat-card:nth-child(1):hover { border-color: var(--neon); }
+    .cat-card:nth-child(2):hover { border-color: var(--neon2); }
+    .cat-card:nth-child(3):hover { border-color: var(--purple); }
+    .cat-card:nth-child(4):hover { border-color: var(--neon3); }
+    .cat-card:nth-child(5):hover { border-color: var(--neon); }
+    .cat-card:nth-child(6):hover { border-color: var(--neon2); }
+    .cat-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .cat-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .cat-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .email-form {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .email-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.85rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-input::placeholder { color: var(--muted); }
+    .email-input:focus { border-color: var(--neon); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .footer-logo span { color: var(--neon); }
+    .footer-note {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--neon); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+      .picks-header { flex-direction: column; align-items: flex-start; }
+      .stats { flex-wrap: wrap; }
+      .stat { min-width: 50%; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Gadget<span>Pulse</span></div>
+    <ul class="nav-links">
+      <li><a href="#picks">Top Picks</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+    <a href="#picks" class="nav-cta">Browse Deals</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-glow3"></div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Updated weekly — Best tech deals
+    </div>
+
+    <h1>
+      <span class="line1">The Gear You</span>
+      <span class="line2">Actually Need</span>
+    </h1>
+
+    <p>Honest reviews, curated picks, and the best prices on tech gadgets — so you never waste money on the wrong gear again.</p>
+
+    <div class="hero-btns">
+      <a href="#picks" class="btn-primary">See Top Picks →</a>
+      <a href="#categories" class="btn-secondary">Browse Categories</a>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num c1">500+</div>
+      <div class="stat-label">Products Reviewed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num c2">98%</div>
+      <div class="stat-label">Reader Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num c3">$12K+</div>
+      <div class="stat-label">Saved by Readers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num c4">Weekly</div>
+      <div class="stat-label">Fresh Picks Added</div>
+    </div>
+  </div>
+
+  <!-- FEATURED PICKS -->
+  <section class="section picks" id="picks">
+    <div class="picks-header">
+      <div>
+        <div class="section-tag">// Featured Picks</div>
+        <div class="section-title">This Week's Best Buys</div>
+        <div class="section-sub">Hand-tested, editor-approved gadgets worth every penny.</div>
+      </div>
+      <a href="#categories" class="btn-secondary">View All →</a>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-img">🎧
+          <div class="card-badge badge-hot">🔥 Hot</div>
+        </div>
+        <div class="card-body">
+          <div class="card-category">Audio</div>
+          <div class="card-title">Sony WH-1000XM5</div>
+          <div class="card-desc">Industry-leading noise cancellation with 30-hour battery. The gold standard for wireless headphones.</div>
+          <div class="card-footer">
+            <div class="card-price"><span class="old">$399</span>$279</div>
+            <a href="#" class="card-btn">View Deal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">⌚
+          <div class="card-badge badge-new">✦ New</div>
+        </div>
+        <div class="card-body">
+          <div class="card-category">Wearables</div>
+          <div class="card-title">Apple Watch Ultra 2</div>
+          <div class="card-desc">Titanium build, dual-frequency GPS, and a 60-hour battery. Built for adventurers and athletes.</div>
+          <div class="card-footer">
+            <div class="card-price">$799</div>
+            <a href="#" class="card-btn">View Deal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">💻
+          <div class="card-badge badge-deal">⚡ Deal</div>
+        </div>
+        <div class="card-body">
+          <div class="card-category">Laptops</div>
+          <div class="card-title">MacBook Air M3</div>
+          <div class="card-desc">Blazing-fast M3 chip, 18-hour battery, fanless design. The best everyday laptop money can buy.</div>
+          <div class="card-footer">
+            <div class="card-price"><span class="old">$1,299</span>$999</div>
+            <a href="#" class="card-btn">View Deal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">📷
+          <div class="card-badge badge-new">✦ New</div>
+        </div>
+        <div class="card-body">
+          <div class="card-category">Photography</div>
+          <div class="card-title">DJI Osmo Pocket 3</div>
+          <div class="card-desc">1-inch sensor in a palm-sized package. Shoots 4K/120fps — perfect for vloggers and travelers.</div>
+          <div class="card-footer">
+            <div class="card-price">$519</div>
+            <a href="#" class="card-btn">View Deal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🎮
+          <div class="card-badge badge-hot">🔥 Hot</div>
+        </div>
+        <div class="card-body">
+          <div class="card-category">Gaming</div>
+          <div class="card-title">PS5 Slim Bundle</div>
+          <div class="card-desc">The slimmer, lighter PlayStation 5 with a packed-in game. Next-gen gaming for less.</div>
+          <div class="card-footer">
+            <div class="card-price">$449</div>
+            <a href="#" class="card-btn">View Deal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🔌
+          <div class="card-badge badge-deal">⚡ Deal</div>
+        </div>
+        <div class="card-body">
+          <div class="card-category">Accessories</div>
+          <div class="card-title">Anker 140W GaN Charger</div>
+          <div class="card-desc">3 ports, 140W total output, charges a MacBook Pro at full speed. Replace your whole charging setup.</div>
+          <div class="card-footer">
+            <div class="card-price"><span class="old">$89</span>$55</div>
+            <a href="#" class="card-btn">View Deal</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section cats" id="categories">
+    <div class="section-tag">// Explore</div>
+    <div class="section-title">Shop by Category</div>
+    <div class="section-sub">Find the best-rated tech in every category, curated by our editors.</div>
+
+    <div class="cats-grid">
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🎧</div>
+        <div class="cat-name">Audio</div>
+        <div class="cat-count">48 products</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">💻</div>
+        <div class="cat-name">Laptops</div>
+        <div class="cat-count">32 products</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">📱</div>
+        <div class="cat-name">Phones</div>
+        <div class="cat-count">61 products</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🎮</div>
+        <div class="cat-name">Gaming</div>
+        <div class="cat-count">55 products</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">⌚</div>
+        <div class="cat-name">Wearables</div>
+        <div class="cat-count">27 products</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-name">Smart Home</div>
+        <div class="cat-count">39 products</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter" id="newsletter">
+    <div class="newsletter-inner">
+      <span class="newsletter-icon">⚡</span>
+      <div class="section-tag" style="text-align:center">// Stay in the Loop</div>
+      <div class="section-title" style="text-align:center">Get Weekly Tech Deals<br>Straight to Your Inbox</div>
+      <p style="color:var(--muted);line-height:1.7;margin-top:0.5rem">No spam. Just the best deals, hottest gadgets, and honest reviews every Tuesday.</p>
+      <div class="email-form">
+        <input type="email" class="email-input" placeholder="your@email.com" />
+        <a href="#" class="btn-primary">Subscribe →</a>
+      </div>
+      <p style="font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);margin-top:1rem;letter-spacing:0.05em">
+        Join 12,000+ tech enthusiasts. Unsubscribe anytime.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Gadget<span>Pulse</span></div>
+    <p class="footer-note">
+      GadgetPulse is a participant in the Amazon Services LLC Associates Program. Some links on this site are affiliate links — we may earn a commission at no extra cost to you.
+    </p>
+    <ul class="footer-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Disclosure</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
